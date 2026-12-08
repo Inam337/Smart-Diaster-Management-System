@@ -276,9 +276,11 @@ final class Ui {
     static String askPassword(String prompt) {
         Console console = System.console();
         if (console == null) return ask(prompt);
-        print(c(CYAN + BOLD, " ▸ ") + prompt + c(GRAY, " : "));
+        print(c(CYAN + BOLD, " ▸ ") + prompt + c(GRAY, " (typing is hidden - just type and press ENTER) : "));
         flush();
         char[] pw = console.readPassword();
+        int len = pw == null ? 0 : pw.length;
+        println(c(GRAY, rep("*", len)));                     // confirm that the characters were received
         return pw == null ? "" : new String(pw);
     }
 
